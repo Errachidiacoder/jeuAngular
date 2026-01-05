@@ -1,0 +1,19 @@
+
+<div class="game-container">
+  <h1>🎯 Devine le nombre</h1>
+
+  <input
+    type="number"
+    [(ngModel)]="userGuess"
+    [disabled]="gameOver()"
+    placeholder="Entrez un nombre"
+  />
+
+  <button (click)="checkGuess()" [disabled]="gameOver()">Vérifier</button>
+
+  <p>{{ message() }}</p>
+  <p>Tentatives : {{ attempts() }}</p>
+
+  <button *ngIf="gameOver()" (click)="resetGame()">Rejouer</button>
+</div>
+
